@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="hr" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lemljenje — pitanja i odgovori za ponavljanje</title>
+  <meta name="description"
+    content="Interaktivna stranica s pitanjima i odgovorima za ponavljanje na temu lemljenje za učenike 2. razreda srednje škole, smjer tehničar za računarstvo." />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@500,700&display=swap" rel="stylesheet">
+  <style>
+    :root,
+    [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #edeae5;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #6f6d68;
+      --color-text-faint: #9c9a95;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #8a4b18;
+      --color-primary-hover: #6d3910;
+      --color-primary-highlight: #ead7c7;
+      --color-accent: #01696f;
+      --shadow-sm: 0 1px 2px rgba(40, 37, 29, 0.06);
+      --shadow-md: 0 8px 24px rgba(40, 37, 29, 0.08);
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-full: 9999px;
+      --font-display: 'Boska', Georgia, serif;
+      --font-body: 'Satoshi', Inter, sans-serif;
+      --content-default: 1160px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      --ssbjj-primary: #ffe640;
+      --ssbjj-secondary: #034ea2;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1d1a18;
+      --color-surface-2: #221f1c;
+      --color-surface-offset: #2a2521;
+      --color-border: #3a3531;
+      --color-divider: #2b2825;
+      --color-text: #cfcbc7;
+      --color-text-muted: #aaa49d;
+      --color-text-faint: #7c7771;
+      --color-text-inverse: #171614;
+      --color-primary: #d29561;
+      --color-primary-hover: #e4af83;
+      --color-primary-highlight: #3b2c22;
+      --color-accent: #64a8a7;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.30);
+      --ssbjj-primary: #ffe640;
+      --ssbjj-secondary: #034ea2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--color-text);
+      background: radial-gradient(circle at top right, color-mix(in oklab, var(--color-primary) 10%, transparent), transparent 30%), var(--color-bg);
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 200;
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--content-default));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: color-mix(in oklab, var(--color-bg) 88%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .brand svg {
+      width: 2.25rem;
+      height: 2.25rem;
+      color: var(--color-primary);
+    }
+
+    .nav {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      color: var(--color-text-muted);
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: var(--color-primary-highlight);
+      color: var(--color-text);
+    }
+
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+      display: inline-grid;
+      place-items: center;
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: clamp(var(--space-12), 10vw, var(--space-20)) 0 var(--space-10);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-4);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      line-height: 1.05;
+    }
+
+    h1 {
+      font-size: var(--text-2xl);
+      max-width: 12ch;
+      margin-bottom: var(--space-4);
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-4);
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero p,
+    .muted {
+      color: var(--color-text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border-color: color-mix(in oklab, var(--color-text) 12%, transparent);
+    }
+
+    .hero-card,
+    .card {
+      background: linear-gradient(160deg, var(--color-surface), var(--color-surface-2));
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+    }
+
+    .fact-list {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+
+    .fact {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-3);
+      align-items: start;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--color-bg) 40%, var(--color-surface));
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+    }
+
+    .fact strong {
+      font-size: var(--text-sm);
+    }
+
+    .fact-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      font-size: var(--text-xs);
+      font-weight: 700;
+    }
+
+    .section {
+      padding: var(--space-10) 0;
+    }
+
+    .section-head {
+      margin-bottom: var(--space-6);
+    }
+
+    .section-head p {
+      max-width: 64ch;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-6);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .qa-card {
+      background: var(--color-surface);
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-card .number {
+      display: inline-grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      margin-bottom: var(--space-3);
+    }
+
+    .qa-card p {
+      margin-bottom: var(--space-3);
+    }
+
+    .answer-box {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--color-accent) 8%, var(--color-surface));
+      border: 1px solid color-mix(in oklab, var(--color-accent) 16%, transparent);
+      color: var(--color-text);
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .topic {
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      background: color-mix(in oklab, var(--color-primary) 14%, var(--color-surface));
+      color: var(--color-primary);
+    }
+
+    .accordion {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .accordion-item {
+      border: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      overflow: hidden;
+    }
+
+    .accordion button {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-4) var(--space-5);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      color: var(--color-text);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .accordion-panel {
+      padding: 0 var(--space-5) var(--space-5);
+      color: var(--color-text-muted);
+      display: none;
+    }
+
+    .accordion-item.open .accordion-panel {
+      display: block;
+    }
+
+    .quiz-box {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .quiz-question {
+      font-weight: 700;
+    }
+
+    .footer {
+      padding: var(--space-10) 0 var(--space-12);
+      color: var(--color-text-muted);
+    }
+
+    .footer-box {
+      border-top: 1px solid var(--color-divider);
+      padding-top: var(--space-6);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .ssbjj {
+      position: relative;
+      color: var(--ssbjj-secondary);
+      text-decoration: none;
+      transition: all 250ms ease-in-out;
+
+      &::before {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        background-color: var(--ssbjj-secondary);
+        transition: all 250ms ease-in-out;
+      }
+    }
+
+    .ssbjj:hover {
+      color: var(--ssbjj-primary);
+
+      &::before {
+        width: 100%;
+        height: 1px;
+        background-color: var(--ssbjj-primary);
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      gap: var(--space-3);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .w-100 {
+      width: 100%;
+    }
+
+    @media (max-width: 920px) {
+
+      .hero-grid,
+      .grid-two,
+      .qa-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    @media print {
+      header.header,
+      .no-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Lemljenje pitanja i odgovori">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
+          aria-label="Logotip lemilice i spoja">
+          <path d="M10 46H30L38 18L54 10L46 26L54 34L42 42L34 54L30 46H10Z" stroke="currentColor" stroke-width="3"
+            stroke-linejoin="round" />
+          <path d="M18 46H30" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span>Lemljenje</span>
+      </div>
+      <nav class="nav" aria-label="Glavna navigacija">
+        <a href="#pitanja">Pitanja i odgovori</a>
+        <a href="#sazetak">Sažetak</a>
+      </nav>
+      <div class="toolbar" aria-label="Alati stranice">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Promijeni temu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Ispis / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">2. razred — tehničar za računarstvo</div>
+          <h1>Pitanja i odgovori za ponavljanje na temu lemljenje</h1>
+          <p>Stranica je pripremljena za brzo ponavljanje gradiva o lemljenju. Definiciju, vrste
+            lemljenja, način zagrijavanja, oblike spojeva i primjenu u praksi.</p>
+        </div>
+        <aside class="hero-card" aria-label="Brze činjenice o lemljenju">
+          <h2>Što treba znati</h2>
+          <div class="fact-list">
+            <div class="fact"><span class="fact-badge">1</span>
+              <div><strong>Osnovni materijal se ne tali</strong>
+                <p class="muted">Tali se samo dodatni materijal, odnosno lem.</p>
+              </div>
+            </div>
+            <div class="fact"><span class="fact-badge">2</span>
+              <div><strong>Meko lemljenje</strong>
+                <p class="muted">Odvija se do 450 °C i često se koristi za električne veze.</p>
+              </div>
+            </div>
+            <div class="fact"><span class="fact-badge">3</span>
+              <div><strong>Tvrdo lemljenje</strong>
+                <p class="muted">Izvodi se od 450 °C do 900 °C kada treba veća nosivost spoja.</p>
+              </div>
+            </div>
+            <div class="fact"><span class="fact-badge">4</span>
+              <div><strong>Važna je priprema</strong>
+                <p class="muted">Površinu treba očistiti, a često se primjenjuje i talilo.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="pitanja" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Pitanja i odgovori</h2>
+          <p class="muted">Odgovori su napisani sažeto i jasno, tako da se može ponavljati gradivo.</p>
+        </div>
+        <div class="qa-grid">
+          <article class="qa-card"><span class="number">1</span>
+            <p><strong>Što je lemljenje?</strong></p>
+            <div class="answer-box">Lemljenje je postupak spajanja metalnih ili nemetalnih dijelova pomoću rastaljenog
+              dodatnog materijala, lema. Pri tome se osnovni materijal ne tali, nego se tali samo lem koji spaja
+              dijelove.</div>
+          </article>
+          <article class="qa-card"><span class="number">2</span>
+            <p><strong>Koja je razlika između lemljenja i zavarivanja?</strong></p>
+            <div class="answer-box">Kod lemljenja osnovni materijal ostaje čvrst, dok se kod zavarivanja tali i osnovni
+              materijal. Zbog toga lemljenje obično uzrokuje manje promjene strukture i manje deformacije.</div>
+          </article>
+          <article class="qa-card"><span class="number">3</span>
+            <p><strong>Koje su glavne prednosti lemljenja?</strong></p>
+            <div class="answer-box">Prednosti su male deformacije, relativno brz postupak, laka automatizacija, dobra
+              točnost izrade i mogućnost spajanja tankih i debelih dijelova te različitih materijala.</div>
+          </article>
+          <article class="qa-card"><span class="number">4</span>
+            <p><strong>Koji su nedostaci lemljenja?</strong></p>
+            <div class="answer-box">Nedostaci su relativno niska nosivost spoja, viša cijena dodatnog materijala i niske
+              pogonske temperature kod mekih lemova.</div>
+          </article>
+          <article class="qa-card"><span class="number">5</span>
+            <p><strong>Kako se lemljenje dijeli prema temperaturi taljenja lema?</strong></p>
+            <div class="answer-box">Prema temperaturi taljenja lema razlikujemo meko lemljenje, tvrdo lemljenje i
+              visokotemperaturno lemljenje.</div>
+          </article>
+          <article class="qa-card"><span class="number">6</span>
+            <p><strong>Što je meko lemljenje?</strong></p>
+            <div class="answer-box">Meko lemljenje izvodi se pri temperaturama do 450 °C. Često se koristi za spajanje
+              čelika, bakra i bakrenih slitina, a posebno za električne veze.</div>
+          </article>
+          <article class="qa-card"><span class="number">7</span>
+            <p><strong>Koje su prednosti mekog lemljenja?</strong></p>
+            <div class="answer-box">Prednosti su jednostavna oprema, lako oblikovanje spoja, mogućnost rastavljanja i
+              popravka spoja te jednostavna automatizacija postupka.</div>
+          </article>
+          <article class="qa-card"><span class="number">8</span>
+            <p><strong>Što je tvrdo lemljenje?</strong></p>
+            <div class="answer-box">Tvrdo lemljenje izvodi se na temperaturama od 450 °C do 900 °C. Primjenjuje se kada
+              se želi postići veća nosivost i bolja mehanička svojstva spoja.</div>
+          </article>
+          <article class="qa-card"><span class="number">9</span>
+            <p><strong>Zašto se prije tvrdog lemljenja površina mora dezoksidirati?</strong></p>
+            <div class="answer-box">Površinu treba dezoksidirati kako bi se uklonili oksidi koji otežavaju kvalitetno
+              kvašenje i prianjanje lema. Tako se postiže bolji i čvršći spoj.</div>
+          </article>
+          <article class="qa-card"><span class="number">10</span>
+            <p><strong>Gdje se koristi visokotemperaturno lemljenje?</strong></p>
+            <div class="answer-box">Koristi se pri spajanju skupih ili plemenitih metala te materijala koji se teško
+              zavaruju ili bi im se zavarivanjem promijenila svojstva. Može se koristiti i za spajanje keramike s tvrdim
+              metalima.</div>
+          </article>
+          <article class="qa-card"><span class="number">11</span>
+            <p><strong>Kako se lemljenje dijeli prema obliku spoja?</strong></p>
+            <div class="answer-box">Prema obliku spoja razlikujemo kapilarno lemljenje i lemljenje u žlijebu.</div>
+          </article>
+          <article class="qa-card"><span class="number">12</span>
+            <p><strong>Što je kapilarno lemljenje?</strong></p>
+            <div class="answer-box">Kapilarno lemljenje je lemljenje u zazoru pri kojem lem ulazi između dviju površina
+              djelovanjem kapilarnog efekta. Adhezijske sile između lema i osnovnog materijala veće su od kohezijskih
+              sila unutar lema.</div>
+          </article>
+          <article class="qa-card"><span class="number">13</span>
+            <p><strong>Što je lemljenje u žlijebu?</strong></p>
+            <div class="answer-box">To je postupak sličan pripremi kod zavarivanja, ali se spoj i dalje formira pomoću
+              lema. Zbog sličnosti pripreme ponekad se naziva i zavarivačko lemljenje.</div>
+          </article>
+          <article class="qa-card"><span class="number">14</span>
+            <p><strong>Koji su načini dovođenja topline kod lemljenja?</strong></p>
+            <div class="answer-box">Toplina se može dovoditi plinom, u peći, indukcijom, elektrootporno, lemilima i
+              laserom.</div>
+          </article>
+          <article class="qa-card"><span class="number">15</span>
+            <p><strong>Gdje se često koristi plinsko lemljenje?</strong></p>
+            <div class="answer-box">Plinsko lemljenje ima veliku primjenu u limarskim poslovima, izradi instalacija i
+              cjevovoda. Njime se mogu lemiti ugljični i niskougljični čelici, bakar, nikal i mesing.</div>
+          </article>
+          <article class="qa-card"><span class="number">16</span>
+            <p><strong>Za što je karakteristično lemljenje u pećima?</strong></p>
+            <div class="answer-box">Primjenjuje se u masovnoj proizvodnji jer omogućuje istodobno spajanje više spojeva.
+              U peći se nalazi zaštitna atmosfera koja smanjuje nastanak oksida tijekom zagrijavanja.</div>
+          </article>
+          <article class="qa-card"><span class="number">17</span>
+            <p><strong>Gdje se koristi indukcijsko lemljenje?</strong></p>
+            <div class="answer-box">Indukcijsko lemljenje koristi se u automobilskoj industriji i elektroindustriji.
+              Zagrijavanje se postiže elektromagnetskim poljem koje stvara bakrena zavojnica hlađena vodom.</div>
+          </article>
+          <article class="qa-card"><span class="number">18</span>
+            <p><strong>Što je elektrootporno lemljenje?</strong></p>
+            <div class="answer-box">To je postupak u kojem se toplina dobiva zbog otpora prolaska električne struje kroz
+              komade koji se leme. Primjenjuje se kada dijelovi provode električnu struju i kada je moguće unaprijed
+              postaviti lem.</div>
+          </article>
+          <article class="qa-card"><span class="number">19</span>
+            <p><strong>Gdje se najčešće koristi lemljenje lemilima?</strong></p>
+            <div class="answer-box">Najčešće se koristi za pojedinačne spojeve u elektrotehnici i limarskim radionicama.
+              Ovim postupkom dobivaju se meki lemovi.</div>
+          </article>
+          <article class="qa-card"><span class="number">20</span>
+            <p><strong>Zašto je priprema površine važna prije lemljenja?</strong></p>
+            <div class="answer-box">Površinu treba kemijski i mehanički očistiti kako bi lem dobro prionuo i stvorio
+              kvalitetan spoj. Nečistoće i oksidi smanjuju kvalitetu lemljenja.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sazetak" class="section">
+      <div class="container grid-two">
+        <article class="card">
+          <h2>Sažetak gradiva</h2>
+          <div class="accordion">
+            <div class="accordion-item"><button type="button"><span>Osnovna ideja lemljenja</span><span>+
+                  pregled</span></button>
+              <div class="accordion-panel">
+                <p>Lemljenje je postupak spajanja pri kojem se tali dodatni materijal, a osnovni materijal ostaje
+                  netaljen. Kvaliteta spoja ovisi o izboru lema, pripremi površine i pravilnom dovođenju topline.</p>
+              </div>
+            </div>
+            <div class="accordion-item"><button type="button"><span>Vrste prema temperaturi</span><span>+
+                  pregled</span></button>
+              <div class="accordion-panel">
+                <p>Meko lemljenje odvija se do 450 °C, tvrdo od 450 °C do 900 °C, a visokotemperaturno lemljenje koristi
+                  se za posebne i zahtjevne materijale.</p>
+              </div>
+            </div>
+            <div class="accordion-item"><button type="button"><span>Vrste prema obliku spoja</span><span>+
+                  pregled</span></button>
+              <div class="accordion-panel">
+                <p>Po obliku spoja razlikuju se kapilarno lemljenje i lemljenje u žlijebu. Pravilan odabir spoja važan
+                  je za potrebnu čvrstoću i kvalitetu spoja.</p>
+              </div>
+            </div>
+            <div class="accordion-item"><button type="button"><span>Primjena u praksi</span><span>+
+                  pregled</span></button>
+              <div class="accordion-panel">
+                <p>Lemljenje se koristi u elektronici, vodoinstalacijama, rashladnim i grijaćim sustavima, limarskim
+                  poslovima i mnogim industrijskim postupcima gdje su važni preciznost i estetski izgled spoja.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <aside class="card">
+          <h2>Ključni pojmovi</h2>
+          <div class="topics">
+            <span class="topic">lem</span>
+            <span class="topic">talilo</span>
+            <span class="topic">meko lemljenje</span>
+            <span class="topic">tvrdo lemljenje</span>
+            <span class="topic">kapilarni efekt</span>
+            <span class="topic">zazor</span>
+            <span class="topic">dezoksidacija</span>
+            <span class="topic">zaštitna atmosfera</span>
+            <span class="topic">lemilo</span>
+            <span class="topic">indukcijsko lemljenje</span>
+            <span class="topic">elektrootporno lemljenje</span>
+            <span class="topic">laser</span>
+          </div>
+          <div class="card no-print"
+            style="margin-top: var(--space-6); background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));">
+            <h3>Kako lemiti tutorial</h3>
+            <iframe class="w-100" src="https://www.youtube.com/embed/6rmErwU5E-k?si=FEcqZQxtU94jJkmj"
+              title="YouTube video player" frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-box">
+      <p>Pregled za učenike <a href="https://ss-ban-jjelacic-zapresic.skole.hr/" target="_blank" class="ssbjj">SŠBJJ</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      html.setAttribute('data-theme', theme);
+      const renderIcon = () => {
+        toggle.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+      };
+      renderIcon();
+      toggle.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', theme);
+        renderIcon();
+      });
+
+      document.querySelectorAll('.accordion-item button').forEach((btn) => {
+        btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+      });
+    })();
+  </script>
+</body>
+
+</html>
